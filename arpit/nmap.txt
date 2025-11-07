@@ -1,0 +1,120 @@
+ifconfig
+
+
+NMAP =========================
+
+1. Scan localhost and count open ports
+bash
+nmap localhost | grep -c "open"
+Save the result:
+
+bash
+nmap localhost | grep -c "open" > num_local_open_ports.txt
+✅ 2. Scan all ports on scanme.nmap.org and count filtered ports
+bash
+nmap -p- scanme.nmap.org | grep -c "filtered"
+Save the result:
+
+bash
+nmap -p- scanme.nmap.org | grep -c "filtered" > num_scanme_filtered_ports.txt
+✅ 3. Scan top ports on localhost and extract 4 most common ports + services
+Choose a number between 30 and 1000 (e.g., 100):
+
+bash
+nmap --top-ports 100 localhost -oG - | awk '/open/{print $2, $3}' | head -n 4 > top_ports.txt
+Format example inside top_ports.txt:
+
+Code
+22 ssh
+80 http
+443 https
+3306 mysql
+✅ 4. Scan port 80 on localhost and extract service name + version
+bash
+nmap -p 80 -sV localhost | grep "80/tcp" | awk '{print $3, $4}' > port_80_service.txt
+
+
+
+
+🧠 OS Detection
+bash
+nmap -O localhost
+sudo nmap -O --osscan-guess localhost
+🌐 Reverse DNS with Custom DNS Server
+bash
+nmap -R --dns-servers localhost mywebsite.com
+🔍 Service Version Scan
+bash
+nmap -sV localhost
+
+
+
+Basic NSE Investigation [3 Points]
+How many ports are open on localhost? [1 Point]
+While this is not related to NSE, you often need to know the open ports before running NSE script on them.
+Hint: There are 65536 TCP and UDP ports, by default only 1024 well known TCP ports are scanned. Ensure you scan all to determine this.
+Answer in: answers.txt
+What is the programming language of NSE scripts? [1 Point]
+Answer in: answers.txt
+How many NSE scripts are installed? [1 Point]
+Hint: All NSE scripts are in /usr/share/nmap/scripts/ and end with .nse
+Answer in: answers.txt
+HTTP Script Scan on Port 80 [2 Points]
+Use these scripts: http-title, http-methods, http-robots.txt, http-vuln-cve2014-3704,  http-enum,  http-useragent-tester,  http-auth and  http-headers against port 80 on localhost
+In the above process you will discover 2 flags, save these flags in: apache_flags.txt
+FTP Banner Grab on Port 21 [1 Point]
+Use the banner script on port 21
+Save the discovered flag in: ftp_flags.txt
+MySQL Query to Extract Flags [2 Points]
+Use the mysql-query script with the following credentials:
+- Database: testdb
+
+- Table: testdb.flags
+
+- Username: testuser
+
+- Password: testpass
+
+Save the 2 discovered flags in: mysql_flags.txt
+SSH Flag Extraction (Port 22) [3 Points]
+Scan port 22 using SSH scripts
+Then connect to SSH on localhost
+Save the 3 discovered flags in: ssh_flags.txt
+Miscellaneous Open Ports (10 Total) [5 Points]
+Do a complete port scan to discover open “unknown” ports and then do a banner-grab on these 10 open ports to discover flags
+Save the discovered flags in: misc_flags.txt
+
+Basic NSE Investigation → answers.txt
+
+bash
+nmap -p- localhost | grep -c "open" >> answers.txt
+echo "Lua" >> answers.txt
+find /usr/share/nmap/scripts/ -name "*.nse" | wc -l >> answers.txt
+🌐 HTTP Script Scan on Port 80 → apache_flags.txt
+
+bash
+nmap -p80 --script="http-title,http-methods,http-robots.txt,http-vuln-cve2014-3704,http-enum,http-useragent-tester,http-auth,http-headers" localhost > apache_flags.txt
+📡 FTP Banner Grab on Port 21 → ftp_flags.txt
+
+bash
+nmap -p21 --script=banner localhost > ftp_flags.txt
+🐬 MySQL Query to Extract Flags → mysql_flags.txt
+
+bash
+nmap -p3306 --script=mysql-query \
+--script-args="query='SELECT * FROM flags;',username='testuser',password='testpass',db='testdb'" \
+localhost > mysql_flags.txt
+🔐 SSH Flag Extraction → ssh_flags.txt
+
+bash
+nmap -p22 --script=ssh* localhost > ssh_flags.txt
+ssh testuser@localhost
+🧪 Miscellaneous Open Ports → misc_flags.txt
+
+bash
+nmap -p- localhost > all_ports.txt
+grep "open" all_ports.txt | grep -Ev "21|22|80|3306" | awk '{print $1}' | head -n 10 > misc_ports.txt
+for port in $(cat misc_ports.txt); do
+  nmap -p$port --script=banner localhost >> misc_flags.txt
+
+

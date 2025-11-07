@@ -1,0 +1,42 @@
+Here’s a practical and assignment-ready curl cheatsheet to help you master HTTP requests and API interactions from the command line:
+
+🧠 Basic Syntax
+bash
+curl [options] [URL]
+🚀 Common Use Cases
+Task	Command
+Fetch a webpage	curl https://example.com
+Save output to file	curl -o page.html https://example.com
+Follow redirects	curl -L https://example.com
+Show response headers	curl -I https://example.com
+Include response headers in output	curl -i https://example.com
+Silent mode (no progress bar)	curl -s https://example.com
+🔧 HTTP Methods
+Method	Command
+GET (default)	curl https://api.example.com/data
+POST	curl -X POST -d "key=value" https://api.example.com/data
+PUT	curl -X PUT -d '{"name":"Arpit"}' https://api.example.com/data
+DELETE	curl -X DELETE https://api.example.com/data/123
+PATCH	curl -X PATCH -d '{"status":"active"}' https://api.example.com/data/123
+📦 Sending Data
+Format	Command
+Form data	curl -d "name=Arpit&age=30" https://example.com
+JSON payload	curl -H "Content-Type: application/json" -d '{"name":"Arpit"}' https://example.com
+File upload	curl -F "file=@report.pdf" https://example.com/upload
+🔐 Authentication
+Type	Command
+Basic Auth	curl -u username:password https://example.com
+Bearer Token	curl -H "Authorization: Bearer TOKEN" https://example.com
+Custom Header	curl -H "X-Custom: value" https://example.com
+🧹 Advanced Options
+Task	Command
+Limit rate	curl --limit-rate 100k https://example.com
+Retry on failure	curl --retry 5 https://example.com
+Timeout	curl --max-time 10 https://example.com
+Proxy	curl -x http://proxyserver:port https://example.com
+Upload via PUT	curl -T file.txt https://example.com/upload
+🧾 Debugging & Output
+Task	Command
+Verbose output	curl -v https://example.com
+Trace output	curl --trace trace.txt https://example.com
+Show only HTTP status code	

@@ -1,0 +1,1 @@
+Number of open TCP ports greater than 10000: 3

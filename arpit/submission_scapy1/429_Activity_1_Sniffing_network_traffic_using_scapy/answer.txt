@@ -1,0 +1,7 @@
+Number of ICMP request packets(in consecutive fashion): 4
+Destination IP address for ICMP Request packets: 10.129.2.53
+Domain name where "secret_flag" is sent: httpbin.org
+Secret Flag: FLAG{XSQR6i42k0sWylbJYZncgYDU5ejs3MZI}
+Destination IP address where SSH connection is being made: 194.108.117.16
+Password of admin user: oJXt5qv2KN6WVHMFp1KOOo1JYLtUSObF
+Final flag after logging in into the web-application: FLAG{Sniffing_d0n3_successfully_Zd1V7h9n}

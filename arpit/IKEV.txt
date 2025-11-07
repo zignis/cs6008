@@ -1,0 +1,126 @@
+Goal. Explore critical security weaknesses in IKEv1 Aggressive Mode implementations: reconnaissance, extraction of cryptographic PSK hashes, offline cracking, configure an IPSec tunnel, and understand why modern IPSec avoids these configurations.
+
+Preamble: Professor Ishaan Prasad Sekure (nickname: IPSek),  a renowned Indian cryptographer, has left behind a secured gateway as a challenge. His digital archive is protected by an IPSec VPN using IKEv1. Your mission is to analyze the gateway's configuration, exploit its weaknesses, and gain access to his work.
+
+His final message reads:
+
+"Only a mind that can deconstruct my gateway is worthy of the knowledge within. To forge the key, one must embrace the classics. My preferred encryption is as old as the Egyptian pyramids, yet I trust the integrity of the first Secure Hash Algorithm. My identity is my bond, and my foundation is built upon the second pillar of Diffie and Hellman's sacred legacy."
+
+Background 
+We have not covered IKEv1 in class. But in this lab, we will see a popular vulnerability associated with it. Details can be found at Ikev1 Aggressive Mode.docx
+
+Tools Provided:
+ike-scan — IKE protocol scanner and analyzer
+psk-crack — Pre-Shared Key hash cracker (uses saved hash file)
+ipsec — strongSwan IPSec client
+curl — HTTP client for accessing resources
+wordlist: wordlist for dictionary attacks
+Part 1: Reconnaissance and Hash Extraction
+Objective: Extract the PSK hash from the IPSec server using IKEv1 Aggressive Mode and save it to /home/labDirectory/hash.txt for offline cracking.
+
+Guidance:
+
+Use ike-scan with Aggressive Mode to probe the server and extract the PSK hash. Save the hash in /home/labDirectory/hash.txt
+
+Command Structure:
+
+ike-scan <TARGET_IP> --id=<CLIENT_IDENTITY> --trans=<ENC>,<HASH>,<AUTH>,<DH_GROUP> -A -M --pskcrack=/home/labDirectory/hash.txt
+
+Parameters:
+
+-A : Use Aggressive Mode
+
+-M : Enable multiline output
+
+--id= : Specify client identity
+
+--trans= : Define transform set (encryption,hash,auth,dh-group)
+
+--pskcrack= : Save PSK hash to file for cracking
+
+The server is at ipsecserver (/etc/hosts) has a mapping of this to the IP address, so you can just use this string against TARGET_IP
+The client identity is vpn@client
+You need to specify some code values against –trans argument. 
+Encryption Algorithm: 5 = 3DES-CBC, 7 = AES-CBC-128, 8 = AES-CBC-256
+Hash Algorithm: 1 = MD5, 2 = SHA1, 4 = SHA256
+Authentication Method: 1 = Pre-Shared Key, 3 = RSA Signatures, 64221 = Hybrid Mode
+Diffie–Hellman Group: 1 = MODP 768-bit, 2 = MODP 1024-bit, 5 = MODP 1536-bit, 14 = MODP 2048-bit
+Decode the Professor’s final message to determine what values to use. Try different combinations based on the clues provided.
+A successful scan will display "1 returned handshake" and save the hash in the provided file
+The hash file will contain the data needed for Part 2
+Reference: ike-scan man page
+ 
+
+Part 2: PSK Hash Cracking
+Objective: Crack the extracted PSK hash to recover the plaintext Pre-Shared Key.
+
+Guidance:
+
+Use psk-crack to perform a dictionary attack against the hash file. Save the cracked PSK in /home/labDirectory/psk.txt
+
+Command Structure:
+
+psk-crack <HASH_FILE> -d <WORDLIST> -v
+
+-d : Specify path to the wordlist
+-v : Verbose mode (shows progress)
+A successful crack will display: key "somepassword"
+Enter the key in psk.txt  (no quotes, no extra text)
+Reference: psk-crack man page
+Part 3: IPSec Tunnel Configuration
+Objective: Configure your IPSec client to establish a tunnel with the server using the cracked credentials.
+
+Guidance:
+Now that you have the Pre-Shared Key, you can configure your local IPSec client (strongSwan) to authenticate and establish a VPN tunnel with Professor’s gateway.
+
+Template configuration files are provided in /home/labDirectory/:
+
+ipsec.secrets - For authentication credentials
+ipsec.conf - For connection parameters
+Go through these files carefully, understand what the various fields mean. They are self-explanatory. Based on what you have figured out in part1 and part2, fill in the blanks. Blanks are specified in the format <some text that gives a hint of what to fill>. Remove the angular brackets but if you see quotes or ! do not remove them.
+
+After editing the template files, copy them to /etc/:
+
+# Copy the secrets file
+
+cp /home/labDirectory/ipsec.secrets /etc/ipsec.secrets
+
+# Copy the configuration file
+
+cp /home/labDirectory/ipsec.conf /etc/ipsec.conf
+
+Restart the IPSec service and bring up the tunnel:
+# Restart IPSec service to load configuration
+
+ipsec restart
+
+# Bring up the tunnel. Determine what you need to enter after up by looking at ipsec.cong
+
+ipsec up <fill-in-blank>
+
+# Check status
+
+ipsec status
+
+Expected Success Output:
+
+initiating connection…
+
+generating IKE_SA …  to <remote-ip>
+
+…..
+
+connection established successfully
+
+If authentication fails:
+
+Double-check the PSK in /etc/ipsec.secrets
+Verify the PSK has quotes around it
+Ensure client ID is exactly vpn@client
+Make sure you copied the files from /home/labDirectory/ to /etc/
+If no response from server:
+
+Verify network connectivity: ping ipsecserver
+Check the transform set in ike= matches Part 1 discovery
+Ensure aggressive=yes is set
+View detailed logs: ipsec statusall

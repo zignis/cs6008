@@ -1,0 +1,7 @@
+What are 4 most common ports scanned by nmap and their respective services?
+
+PORT     STATE SERVICE
+21/tcp   open  ftp
+22/tcp   open  ssh
+80/tcp   open  http
+3306/tcp open  mysql

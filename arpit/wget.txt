@@ -1,0 +1,26 @@
+Common Use Cases
+Task	Command
+Download a single file	wget https://example.com/file.zip
+Download and save with custom name	wget -O newname.zip https://example.com/file.zip
+Resume interrupted download	wget -c https://example.com/file.zip
+Download in background	wget -b https://example.com/file.zip
+Limit download speed	wget --limit-rate=200k https://example.com/file.zip
+Retry failed downloads	wget --tries=10 https://example.com/file.zip
+Download entire website	wget --mirror -p --convert-links -P ./local-dir https://example.com
+🔐 Authentication & Headers
+Task	Command
+HTTP Basic Auth	wget --user=USERNAME --password=PASSWORD https://example.com
+Custom Header	wget --header="X-Token: abc123" https://example.com
+Cookies	wget --load-cookies cookies.txt https://example.com
+🧹 Advanced Options
+Task	Command
+Recursive download	wget -r https://example.com
+Set recursion depth	wget -r -l2 https://example.com
+Ignore robots.txt	wget -e robots=off https://example.com
+Download only specific file types	wget -r -A pdf,jpg https://example.com
+Skip certain file types	wget -R gif,mp4 https://example.com
+🧾 Logging & Output
+Task	Command
+Save log to file	wget -o logfile.txt https://example.com
+Quiet mode (no output)	wget -q https://example.com
+Verbose mode	wget -v https://example.com

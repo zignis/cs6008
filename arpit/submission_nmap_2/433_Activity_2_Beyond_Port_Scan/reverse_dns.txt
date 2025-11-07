@@ -1,0 +1,2 @@
+The switch for Reverse DNS Resolution is: -R
+Reverse DNS Record for mywebsite.com is: CbQ59v4VWueVtn1a.mywebsite.com

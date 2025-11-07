@@ -1,0 +1,40 @@
+Assume the nmap scan looks like:
+
+PORT      STATE SERVICE VERSION
+56008/tcp open  unknown
+| fingerprint-strings: 
+|   NULL: 
+|_    Port_56008_Flag_3JJ0cZ7srixxC65n
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port56008-TCP:V=7.94SVN%I=7%D=7/31%Time=688B69B0%P=x86_64-pc-linux-gnu%
+SF:r(NULL,22,"Port_56008_Flag_3JJ0cZ7srixxC65n");
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Linux 2.6.X
+OS CPE: cpe:/o:linux:linux_kernel:2.6.32
+OS details: Linux 2.6.32
+Network Distance: 0 hops
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 1.58 seconds
+
+
+Then the response shall look like:
+
+56008    3JJ0cZ7srixxC65n
+
+i.e. PORT <TAB> FLAG_DATA
+
+=========== PROVIDE RESPONSE BELOW ==========
+PORT    FLAG_DATA
+65501   5Zn6YEMPXiJ638Yc
+
+65507   xH2h9UrUrjrNTieF
+65513   Wc8Df2rndXtAqyVe
+65515   uo9td2a448gDQkhJ
+65519   bt6LAW9A0TfRyAkC
+65520   NVzFXQcJWn4KbwNC
+65527   87rkb61cur92sSx7
+65528   yPv7f8p9dkNYhKA1
+65529   sqtwInCJsZyrtvpw
+65532   RATvw9snxTI9WI8u

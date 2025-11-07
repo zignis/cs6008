@@ -1,0 +1,1 @@
+Number of filtered ports on scanme.nmap.org == 983

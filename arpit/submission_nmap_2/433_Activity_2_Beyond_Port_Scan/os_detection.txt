@@ -1,0 +1,5 @@
+The switch for OS Detection is: -O
+Most Probable OS for localhost is: Linux 2.6.32
+
+Why do you think superuser priveleges are required for OS Scan ?
+Need to send and sniff packets in promiscuous mode.

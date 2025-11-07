@@ -1,0 +1,16 @@
+Open the Wifi trace in wireshark via web browser (http://localhost:30004/) and navigate to /home/labDirectory and open the trace  WPA-EAP-TLS.pcap.
+Go through the trace carefully and attempt the quiz (available in cLab)  based on this trace. 
+
+Guidance: 
+
+Before you do your task, here are a few important things to note
+
+Go through the trace at a high level and relate to what we covered in class (look at the figure 802.1x authentication operation flow and also EAPOL4 way handshake).
+It mostly matches what we covered, but you will find some new things and differences as well. These are listed below.
+Some of the EAP messages are large (remember they carry certificates etc), so they can be fragmented into multiple packets. 
+And EAP requires each fragment to be acknowledged, so you will see EAP responses related to such ACKs after the fragment. 
+WPA2 / WPA3 also has some advanced features that were not covered like PMK caching. 
+PMK caching is a fast roaming technique in Wi-Fi (802.11i). When a client reconnects to an access point (AP) it has already authenticated with, it can reuse the previously established Pairwise Master Key (PMK) instead of doing a full EAP authentication again. This reduces handshake time, speeds up roaming, and avoids unnecessary load on the authentication server.
+The collected trace has this enabled, so you will notice the EAPOL 4 way handshake to be slightly different from what we covered in class
+Message 1 (AP → STA) will have Key Data which contains PMKID (to indicate which cached PMK the AP wants to use).
+You will still see nonces, MIC but not GTK

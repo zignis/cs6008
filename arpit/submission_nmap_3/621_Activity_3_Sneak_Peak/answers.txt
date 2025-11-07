@@ -1,0 +1,3 @@
+How many ports are open on localhost: 17
+What is the programming language of NSE Scripts: Lua
+How many NSE Sripts are currently present: 605

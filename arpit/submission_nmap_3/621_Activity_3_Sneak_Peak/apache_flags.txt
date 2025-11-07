@@ -1,0 +1,2 @@
+FLAG_1_{NMAP_Looks_for_custom_headers_MfnvkP6t3AwMYmpn}
+FLAG_2_{NMAP_Looks_for_robots_disallowed_uT5M1y9np3wyG5HJ}
